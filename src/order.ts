@@ -19,7 +19,14 @@ import {
   rateSourceList,
   type RateSource
 } from "./rates.js";
-import { codePointLength, hasControlCharacter, isHex32, isObject, isWellFormed } from "./text.js";
+import {
+  codePointLength,
+  hasControlCharacter,
+  isHex32,
+  isObject,
+  isWellFormed,
+  trimAscii
+} from "./text.js";
 import { parseHttpsUrl } from "./urls.js";
 import type { Fiat, InvoiceToCheck } from "./types.js";
 
@@ -182,7 +189,7 @@ function labelOf(note: unknown, ref: string): string {
   if (typeof note !== "string") throw new InvalidOrderError("note", "a string");
   if (hasControlCharacter(note)) throw new InvalidOrderError("note", "no control characters");
   if (!isWellFormed(note)) throw new InvalidOrderError("note", "well-formed Unicode");
-  const label = note.replace(/^ +| +$/g, "") || ref;
+  const label = trimAscii(note, " ") || ref;
   if (codePointLength(label) > MAX_NOTE_LENGTH) {
     throw new InvalidOrderError("note", `${MAX_NOTE_LENGTH} characters at most`);
   }

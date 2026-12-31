@@ -566,7 +566,7 @@ Not in this version: refunds, webhooks, and showing open (unpaid) invoices in th
 
 ## Cryptography
 
-Keys, BIP-340 signatures and the ECDH of NIP-44 are computed by `@noble/curves` 2.4.0, hashes and
+Keys, BIP-340 signatures and the ECDH of NIP-44 are computed by `@noble/curves` 2.5.2, hashes and
 HKDF by `@noble/hashes`, ChaCha20 by `@noble/ciphers`: JavaScript libraries without native code,
 audited by independent security firms (their READMEs list the audits). `@noble/curves` aims at
 algorithmic constant time: a multiplication by a secret scalar (signing, a public key, ECDH) runs

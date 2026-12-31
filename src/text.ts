@@ -37,9 +37,16 @@ export function asciiLower(text: string): string {
   return text.replace(/[A-Z]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 32));
 }
 
-/** `text` without leading and trailing ASCII whitespace (space, tab, line feed, carriage return). */
-export function trimAscii(text: string): string {
-  return text.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, "");
+/**
+ * `text` without the leading and trailing characters of `characters`: ASCII whitespace (space, tab,
+ * line feed, carriage return) by default. Each character is read once at most.
+ */
+export function trimAscii(text: string, characters = " \t\n\r"): string {
+  let start = 0;
+  let end = text.length;
+  while (start < end && characters.includes(text.charAt(start))) start++;
+  while (end > start && characters.includes(text.charAt(end - 1))) end--;
+  return text.slice(start, end);
 }
 
 /** Whether `text` holds a C0 control character (U+0000 to U+001F) or DEL (U+007F). */

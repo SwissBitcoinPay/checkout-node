@@ -129,6 +129,16 @@ describe("notes JavaScript can hold and other languages cannot", () => {
     // 400 bytes in UTF-8: more than breez.tips's 255, so not sent as the comment.
     expect([...merchant.invoices.values()][0]!.comment).toBeNull();
   });
+
+  it("removes the spaces around a note, and none inside it, whatever its length", async () => {
+    const spaces = " ".repeat(500_000);
+    const invoice = await client().createInvoice({ ref: "N-3", sats: 1, note: `${spaces}a  b ` });
+    expect(invoice.note).toBe("a  b");
+    const error = await client()
+      .createInvoice({ ref: "N-4", sats: 1, note: `a${spaces}b` })
+      .catch((e: unknown) => e);
+    expect((error as InvalidOrderError).param).toBe("note");
+  });
 });
 
 describe("HTTP answers", () => {

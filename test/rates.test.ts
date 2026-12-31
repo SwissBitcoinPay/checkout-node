@@ -129,9 +129,7 @@ describe("exact conversion", () => {
     [{ amount: "24.50", currency: "CHFX" }],
     [{ amount: "99999999999999999", currency: "CHF" }]
   ])("refuses the price %j", (fiat) => {
-    expect(() => parseFiat(fiat as { amount: string; currency: string })).toThrow(
-      InvalidOrderError
-    );
+    expect(() => parseFiat(fiat)).toThrow(InvalidOrderError);
   });
 });
 

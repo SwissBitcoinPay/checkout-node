@@ -6,6 +6,17 @@ All notable changes to `@sattleme/checkout`. Versions follow
 Released versions are staged on npm by CI and published once a maintainer approves them with
 2FA (`npm stage approve`).
 
+## 1.0.1
+
+- `ws` 8.23.4, which fixes four denial-of-service vulnerabilities:
+  [GHSA-w7p6-25gg-jppr](https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr),
+  [GHSA-rx28-c24h-x234](https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234),
+  [GHSA-25qv-j4h4-x525](https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525)
+  and
+  [GHSA-8862-65x6-997w](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w).
+- `@noble/ciphers` 2.5.0, `@noble/curves` 2.5.2 and `@noble/hashes` 2.5.1.
+- Hardened input parsing.
+
 ## 1.0.0
 
 First version. Follows version 1.0.0 of the specification

@@ -13,7 +13,7 @@ export const SPEC_DIR = join(ROOT, "spec");
 
 /**
  * Where vectors are written when they are made on purpose (UPDATE_VECTORS=1): a clone of
- * sattleme/checkout-spec, never the pinned copy. The new version is then published there
+ * SwissBitcoinPay/checkout-spec, never the pinned copy. The new version is then published there
  * by pull request, and taken back here with `node scripts/spec.mjs import <clone>`.
  */
 export function vectorsOut(): string | null {

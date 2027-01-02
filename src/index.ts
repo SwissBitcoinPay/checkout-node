@@ -3,7 +3,7 @@
  * merchant. Everything runs on that server, which holds the integration's secret key;
  * the customer's browser only ever gets the invoice and its deposit address, or a checkout link to
  * it on the merchant's web app (`checkout: true`). The protocol, for implementations in other
- * languages: https://github.com/sattleme/checkout-spec (SPEC.md).
+ * languages: https://github.com/SwissBitcoinPay/checkout-spec (SPEC.md).
  *
  * The public API is the client, its types and its errors: every other module is internal and may
  * change in any version.

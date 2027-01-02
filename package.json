@@ -4,12 +4,12 @@
   "description": "Take Lightning and on-chain payments for a sattle.me merchant from an online shop's server: invoices, deposit addresses, registry declarations, payment checks.",
   "license": "MIT",
   "author": "sattle.me (https://sattle.me)",
-  "homepage": "https://github.com/sattleme/checkout-node#readme",
+  "homepage": "https://github.com/SwissBitcoinPay/checkout-node#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sattleme/checkout-node.git"
+    "url": "git+https://github.com/SwissBitcoinPay/checkout-node.git"
   },
-  "bugs": "https://github.com/sattleme/checkout-node/issues",
+  "bugs": "https://github.com/SwissBitcoinPay/checkout-node/issues",
   "keywords": [
     "bitcoin",
     "lightning",

@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 15
     # The protected environment (required reviewers: a maintainer approves each release; deployment
     # tags: v*). npm trusts this job alone, with no stored token (trusted publishing, OIDC): the
-    # package's trusted publisher on npmjs.com is sattleme/checkout-node, release.yml,
+    # package's trusted publisher on npmjs.com is SwissBitcoinPay/checkout-node, release.yml,
     # environment npm, allowed actions `npm stage publish` only, and its publishing access is
     # "Require two-factor authentication and disallow tokens": nothing here publishes a version
     # directly. A trusted publisher missing or different fails the stage with ENEEDAUTH, and npm

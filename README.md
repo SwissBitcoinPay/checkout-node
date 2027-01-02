@@ -16,7 +16,7 @@ wallet, or both), its declaration in the merchant's registry, and the check of i
 - Amounts are exact: strings of digits (sats, a currency's minor units), never floating-point.
 
 The protocol is specified, for implementations in other languages, in
-[sattleme/checkout-spec](https://github.com/sattleme/checkout-spec) (`SPEC.md`),
+[SwissBitcoinPay/checkout-spec](https://github.com/SwissBitcoinPay/checkout-spec) (`SPEC.md`),
 with conformance vectors every implementation passes. This version implements its version 1.0.0
 (`spec/PIN.json`).
 
@@ -609,7 +609,7 @@ new Sattleme({ key, WebSocket: globalThis.WebSocket });
 
 The package's public API is `Sattleme`, its types and its errors: everything else is
 internal. Implementations in other languages follow
-[`SPEC.md`](https://github.com/sattleme/checkout-spec/blob/main/SPEC.md) and
+[`SPEC.md`](https://github.com/SwissBitcoinPay/checkout-spec/blob/main/SPEC.md) and
 pass its conformance vectors; the invoices they store are the same JSON.
 
 ## Development
@@ -622,7 +622,7 @@ npm run check # the pinned specification, lint, format, typecheck, tests, build
 The tests run local Nostr relays and fakes of breez.tips, of the rate sources, of the explorers
 (mempool.space and a merchant's Bitcoin node, REST and WebSocket) and of BlockCypher: no network.
 
-`spec/` is a copy of [sattleme/checkout-spec](https://github.com/sattleme/checkout-spec)
+`spec/` is a copy of [SwissBitcoinPay/checkout-spec](https://github.com/SwissBitcoinPay/checkout-spec)
 pinned to one commit (`spec/PIN.json`, checked file by file by `npm run spec:check` and the
 tests), never edited here. Its vectors are what the tests check the package against: the
 conformance vectors, the merchant's app's vectors (`spec/vectors/app/app.json`) and the vectors this
